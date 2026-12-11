@@ -1,0 +1,235 @@
+{
+  "_doc": "kn-analytic camera flights (format: see flights.py). Edits apply live: the sim re-reads this file when it changes.",
+  "flights": [
+    {
+      "name": "horizon_dive",
+      "about": "Descend from the current shot to just above the horizon, the look turning away from the hole on the way down (the escape cone + the disk wrapped around it), sit through the build, blast out on the drop with the look swinging back onto the hole.",
+      "trigger": {"on": "drop", "lead_beats": [12, 40], "r_max": 14},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 1.2, "el": "side:10", "roll": 0, "yaw": 0},
+        {"r": 0.53, "yaw": 180, "dwell": 4, "anchor": true},
+        {"r": 24, "el": 35, "az": "-92", "yaw": 360, "beats": 2, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "polar_spiral",
+      "about": "From far out: climb over the pole, wind down 1.5 turns against the flow onto a low close shot that lands ON the drop, then whip a quarter turn.",
+      "trigger": {"on": "drop", "lead_beats": [16, 40], "r_min": 14},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"el": "side:70", "roll": 0, "beats": 6},
+        {"r": 9, "el": "side:6", "az": "-540", "anchor": true},
+        {"az": "-90", "beats": 2, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "polar_spiral_wide",
+      "about": "The spiral with 2.5 turns for long leads.",
+      "trigger": {"on": "drop", "lead_beats": [28, 48], "r_min": 14},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"el": "side:70", "roll": 0, "beats": 6},
+        {"r": 9, "el": "side:6", "az": "-900", "anchor": true},
+        {"az": "-90", "beats": 2, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "drop_dip",
+      "about": "Short lead: dip to 9 Rs low over the plane and swing a quarter turn on the drop.",
+      "trigger": {"on": "drop", "lead_beats": [3, 12]},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 9, "el": "side:6", "roll": 0, "anchor": true},
+        {"az": "-92", "beats": 2, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "plane_crossing",
+      "about": "Over the body of a long section: sink through the disk plane to the mirror elevation on the other side while drifting a fifth of a turn against the flow.",
+      "trigger": {"on": "change", "min_section_beats": 24, "chance": 0.5, "start_delay": 4, "end_margin": 4},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"el": "mirror", "az": "-69", "anchor": true}
+      ]
+    },
+    {
+      "name": "photon_shell_skim",
+      "about": "Plunge into the photon shell (1.3 Rs) while yawing 65 deg to frame the shadow edge against the rushing inner filaments, hold 2 beats of tension, then whip back out on the drop.",
+      "trigger": {"on": "drop", "lead_beats": [14, 36], "r_min": 8},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 4.5, "el": "side:18", "az": "-90", "yaw": 25, "roll": -15},
+        {"r": "photon_shell", "el": "side:7", "az": "-180", "yaw": 65, "roll": -25, "dwell": 2, "anchor": true},
+        {"r": 16, "el": "mirror", "az": "-110", "yaw": 0, "roll": 0, "beats": 3, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "isco_slingshot",
+      "about": "Dive right onto the Novikov-Thorne inner edge (ISCO, 0.5726 Rs) with a steep dutch angle, land on the drop, and slingshot half a turn around the glowing rim before climbing out.",
+      "trigger": {"on": "drop", "lead_beats": [10, 28], "r_max": 22},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 3.2, "el": "side:14", "az": "-80", "roll": 18, "yaw": 15},
+        {"r": "isco", "el": "side:5", "az": "-160", "roll": 28, "yaw": 40, "anchor": true},
+        {"r": 14, "el": "side:24", "az": "-180", "roll": 0, "yaw": 0, "beats": 3, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "barrel_dive",
+      "about": "Steep zoom from far out that performs a full 360-degree aileron roll on the way down to 4.5 Rs, landing level on the drop and whipping across the disk plane.",
+      "trigger": {"on": "drop", "lead_beats": [12, 32], "r_min": 12},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": "x0.6", "el": "side:32", "az": "-90", "roll": 0, "beats": 4},
+        {"r": 4.5, "el": "side:8", "az": "-270", "roll": "+360", "anchor": true},
+        {"r": 11, "el": "mirror", "az": "-95", "roll": "+0", "beats": 2, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "escape_cone_bloom",
+      "about": "Sink to the horizon floor (0.52 Rs) looking straight up into the g^4 blueshifted Gaia escape cone, dwell in the blaze for 4 beats, then snap 180 deg back onto the shadow on the drop.",
+      "trigger": {"on": "drop", "lead_beats": [18, 44], "energy": [0.4, 1.0]},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 2.0, "el": "side:25", "az": "-90", "yaw": 90, "pitch": 10, "roll": 0},
+        {"r": "horizon", "el": "side:12", "az": "-90", "yaw": 180, "pitch": 25, "dwell": 4, "anchor": true},
+        {"r": "home", "el": "side:28", "az": "-120", "yaw": 360, "pitch": 0, "beats": 3, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "polar_vortex_drop",
+      "about": "Climb right up to the spin axis (78 deg), plunge straight down toward the north/south pole while spinning 360 deg against the disk, then flare out low over the plane on the drop.",
+      "trigger": {"on": "drop", "lead_beats": [16, 38], "r_min": 10},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 18, "el": "side:78", "pitch": -12, "roll": 0, "beats": 5},
+        {"r": 3.5, "el": "side:68", "az": "-360", "pitch": -6, "roll": 30, "anchor": true},
+        {"r": 10, "el": "side:8", "az": "-110", "pitch": 0, "roll": 0, "beats": 2.5, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "retrograde_whip",
+      "about": "Fast, aggressive short-lead drop: dive to 6.5 Rs with a hard bank and whip 140 deg against the disk flow.",
+      "trigger": {"on": "drop", "lead_beats": [4, 10]},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 6.5, "el": "side:8", "roll": -25, "anchor": true},
+        {"r": 11, "az": "-140", "roll": 0, "beats": 2, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "ring_nebula_eclipse",
+      "about": "Over a long section: glide onto the Ring Nebula landmark (-178 deg) while crossing the disk plane at middle distance so the black hole shadow lenses the nebula into an Einstein ring.",
+      "trigger": {"on": "change", "min_section_beats": 28, "chance": 0.45, "start_delay": 4, "end_margin": 4},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 16, "el": "side:18", "roll": -12},
+        {"r": 12, "el": "mirror", "az": "ring_nebula", "roll": 0, "anchor": true}
+      ]
+    },
+    {
+      "name": "helix_undertow",
+      "about": "Sweep down into the southern hemisphere and align with the Helix Nebula (-41 deg, 37 deg below the plane) to frame the nebula behind the lensed secondary image of the disk.",
+      "trigger": {"on": "change", "min_section_beats": 24, "chance": 0.45, "start_delay": 4, "end_margin": 4},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 19, "el": -12, "az": "-45", "roll": 15},
+        {"r": 13, "el": -28, "az": "helix", "roll": 0, "anchor": true}
+      ]
+    },
+    {
+      "name": "equatorial_weave",
+      "about": "Long section S-curve: cross through the optically thick disk plane twice over half a retrograde orbit while zooming in to middle distance.",
+      "trigger": {"on": "change", "min_section_beats": 32, "chance": 0.5, "start_delay": 4, "end_margin": 4},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 15, "el": "side:18", "az": "-60", "roll": 18},
+        {"r": 9.5, "el": "mirror", "az": "-60", "roll": -18},
+        {"r": 14, "el": "mirror", "az": "-60", "roll": 0, "anchor": true}
+      ]
+    },
+    {
+      "name": "wide_pullback",
+      "about": "From a close shot, retreat outward to a wide hero view of the whole system and land it ON the drop (a release instead of a hit), then sweep a quarter turn at 34 Rs.",
+      "trigger": {"on": "drop", "lead_beats": [12, 34], "r_max": 16},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 24, "el": "side:30", "az": "-55", "roll": 8},
+        {"r": 34, "el": "side:38", "az": "-95", "roll": 0, "anchor": true},
+        {"r": 30, "el": "side:30", "az": "-135", "beats": 3, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "plane_punch",
+      "about": "Dive down through the disk plane just outside the photon shell (10 Rs) so the drop lands UNDER the disk, the lensed top image arcing over the shadow, then climb back out.",
+      "trigger": {"on": "drop", "lead_beats": [10, 30]},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 13, "el": "side:12", "az": "-60", "roll": -12},
+        {"r": 10.5, "el": "side:2", "az": "-95", "roll": 0},
+        {"r": 10, "el": "mirror", "az": "-120", "roll": 22, "anchor": true},
+        {"r": 16, "el": "side:16", "az": "-145", "roll": 0, "beats": 4, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "quiet_drift",
+      "about": "Quiet section: a slow wide drift that only eases up and over while the look stays on the hole. Nothing dives; the drop passes as a breath.",
+      "trigger": {"on": "drop", "lead_beats": [14, 44], "energy": [0.0, 0.42], "r_min": 16},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 26, "el": "side:34", "az": "-45", "roll": 6},
+        {"r": 21, "el": "side:40", "az": "-85", "roll": 0, "anchor": true},
+        {"r": 27, "el": "side:30", "az": "-115", "beats": 4, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "banked_orbit",
+      "about": "Over a long section: a constant-distance orbit half a turn against the disk flow, the horizon banked into a hard 30 deg dutch angle, then back out level.",
+      "trigger": {"on": "change", "min_section_beats": 24, "chance": 0.35, "start_delay": 4, "end_margin": 4},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": "keep", "el": "side:26", "az": "-120", "roll": 30},
+        {"r": "keep", "el": "side:20", "az": "-260", "roll": 30, "anchor": true},
+        {"r": "keep", "el": "side:24", "az": "-330", "roll": 0, "beats": 4, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "crown_descent",
+      "about": "Long section: climb over the pole, hang at 70 deg, then descend a long slow spiral to a low wide shot. Also a manual showpiece (play it by name or flight.txt).",
+      "trigger": {"on": "change", "min_section_beats": 36, "chance": 0.3, "start_delay": 6, "end_margin": 6},
+      "length_beats": 32,
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": "keep", "el": "side:70", "roll": 0, "beats": 8},
+        {"r": 20, "el": "side:60", "az": "-200", "beats": 10},
+        {"r": 12, "el": "side:14", "az": "-420", "anchor": true},
+        {"r": 16, "el": "side:22", "az": "-460", "beats": 3, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "horizon_orbit",
+      "about": "Sink to 0.7 Rs already looking away and sweep 200 deg of azimuth across the collapse, the blob of wrapped sky and nebula sliding across the frame, then blast out.",
+      "trigger": {"on": "drop", "lead_beats": [16, 40], "r_max": 18},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 0.7, "el": "side:8", "az": "-60", "yaw": 180, "roll": 0},
+        {"r": 0.7, "el": "side:10", "az": "-200", "yaw": 180, "roll": -12, "anchor": true},
+        {"r": 22, "el": "side:26", "az": "-260", "yaw": 360, "roll": 0, "beats": 3, "ease": "swing"}
+      ]
+    },
+    {
+      "name": "horizon_bounce",
+      "about": "Kiss the floor twice: the look turns away on the way in, the camera sinks to 0.62 and floats back to 1.05 (the collapse opening and closing) before the drop lands on the second, deeper kiss.",
+      "trigger": {"on": "drop", "lead_beats": [18, 30]},
+      "path": [
+        {"r": "keep", "el": "keep", "az": "keep"},
+        {"r": 1.1, "el": "side:8", "az": "-90", "yaw": 180, "roll": 0, "beats": 8},
+        {"r": 0.62, "el": "side:6", "az": "-110", "yaw": 180, "roll": -10, "beats": 3},
+        {"r": 1.05, "el": "side:9", "az": "-130", "yaw": 180, "roll": -5, "beats": 3},
+        {"r": 0.55, "el": "side:7", "az": "-145", "yaw": 180, "roll": -12, "dwell": 2, "anchor": true},
+        {"r": 18, "el": "side:30", "az": "-200", "yaw": 360, "roll": 0, "beats": 3, "ease": "swing"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "buffers": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "wiring": {
+    "A": {
+      "3": {
+        "type": "buffer",
+        "id": "A"
+      }
+    },
+    "B": {
+      "0": {
+        "type": "buffer",
+        "id": "A"
+      }
+    },
+    "C": {
+      "0": {
+        "type": "buffer",
+        "id": "B"
+      }
+    },
+    "D": {
+      "0": {
+        "type": "buffer",
+        "id": "C"
+      }
+    },
+    "Image": {
+      "0": {
+        "type": "buffer",
+        "id": "A"
+      },
+      "3": {
+        "type": "buffer",
+        "id": "D"
+      }
+    }
+  },
+  "static_textures": {
+    "u_skycube": "textures/starfield/gaia_cube_g117_max/gaia_cube.json",
+    "u_kntable": "textures/kerr_v7/kn_disk_table_isco_20.npy",
+    "u_nebula": "textures/starfield/nebula_photo4.npy"
+  },
+  "fps": 30,
+  "compute": {
+    "script": "sim.py"
+  },
+  "static_texture_filters": {
+    "u_nebula": "linear_mip"
+  }
+}
