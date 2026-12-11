@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """GPU fp32 closed form (glsl/kn_geodesic.glsl) vs the float64 reference at FAR camera radii -- the
-binary_hole.mp case (home 89 Rs, dolly out to ~316 Rs; scope.md 2026-11-01). Exit direction + capture flag per pixel,
+far-camera case (home 89 Rs, dolly out to ~316 Rs). Exit direction + capture flag per pixel,
 camera looking at the hole, FOCAL 1, hole frame (z = spin axis). Usage: check_far_gl.py [r ...]"""
 import os as _os, sys as _sys
 REF = _os.path.dirname(_os.path.abspath(__file__)); ROOT = _os.path.dirname(REF); _sys.path.insert(0, REF)

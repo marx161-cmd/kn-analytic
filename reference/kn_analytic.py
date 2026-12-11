@@ -2,7 +2,6 @@
 """
 kn_analytic.py -- closed-form Kerr-Newman photon paths (float64 reference).
 
-Decision record: scope.md 2026-10-22 "ANALYTIC KN geodesics: STARTED".
 Formulas: Gralla & Lupsasca 2020, "Null geodesics of the Kerr exterior"
 (arXiv 1910.12881), carried over to Kerr-Newman: Delta = r^2 - 2Mr + a^2 + Q^2
 only changes the radial quartic's constant term and the horizons; theta motion

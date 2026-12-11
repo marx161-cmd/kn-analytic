@@ -2,7 +2,6 @@
 """
 Bake REAL Kerr null geodesics, one per canvas pixel, for schwarz_orrery_v7_opt.
 
-Decision record: scope.md 2026-09-21 "REAL Kerr bake for the live backdrop".
 
 Why per pixel: a spinning hole has no spherical symmetry, so a path depends on
 the full screen direction, and near the critical curve neighbouring rays wind
